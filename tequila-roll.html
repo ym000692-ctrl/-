@@ -1,0 +1,36 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>テキーラルーレット</title>
+<style>
+body{margin:0;height:100svh;display:grid;place-items:center;
+     background:#0b0b0b;color:#eee;font-family:system-ui}
+.card{width:min(92vw,600px);text-align:center;padding:24px;
+      border-radius:20px;background:#111;box-shadow:0 10px 30px #0008}
+h1{margin:0 0 12px;font-size:24px}
+.res{font-size:36px;margin:20px 0;min-height:1.4em}
+button{border:0;border-radius:12px;padding:14px 18px;
+       font-weight:700;font-size:18px;background:#2563eb;color:#fff}
+.small{font-size:12px;opacity:.6;margin-top:16px}
+</style>
+
+<div class="card">
+  <h1>テキーラルーレット</h1>
+  <div class="res" id="res">—</div>
+  <button id="go">結果を見る</button>
+  <p class="small">iPhone / Android 両対応</p>
+</div>
+
+<audio id="se" src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" preload="auto"></audio>
+<script>
+const results = ["セーフ","テキーラ1杯","テキーラ5杯","テキーラ10杯"];
+const res = document.getElementById('res');
+const se = document.getElementById('se');
+document.getElementById('go').onclick = ()=>{
+  const r = results[Math.floor(Math.random()*results.length)];
+  res.textContent = r;
+  navigator.vibrate?.(100);
+  se.play?.().catch(()=>{});
+  document.body.style.background = r==="セーフ"?"#0b0b0b":r==="テキーラ1杯"?"#6b1a1a":
+                                   r==="テキーラ5杯"?"#8c1515":"#a10000";
+};
+</script>
